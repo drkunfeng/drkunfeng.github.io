@@ -43,7 +43,7 @@ PER_PAGE = {
          'content="冯坤（Kun Feng）博士的学术主页。英国安格利亚鲁斯金大学土木工程讲师，研究方向为基于车辆的桥梁健康监测、车桥耦合和桥梁动态称重。"'),
         ('<h1>Kun Feng<span class="post">PhD, FHEA</span></h1>', '<h1>冯坤<span class="post">博士，英国高等教育学会会士</span></h1>'),
         ('<p class="role">Lecturer in Civil Engineering</p>', '<p class="role">土木工程讲师/助理教授，博士生导师</p>'),
-        ('<p class="uni">Anglia Ruskin University, Peterborough, United Kingdom</p>', '<p class="uni">英国安格利亚鲁斯金大学，彼得伯勒校区</p>'),
+        ('<p class="uni">Anglia Ruskin University, Peterborough, United Kingdom</p>', '<p class="uni">英国剑桥郡，安格利亚鲁斯金大学彼得伯勒校区</p>'),
         ('<p class="lede">I study how the vibration of vehicles crossing a bridge can be used to monitor the bridge itself.</p>',
          '<p class="lede">我研究如何利用车辆过桥时的振动来监测桥梁本身。</p>'),
         ('>Read publications</a>', '>查看论文</a>'),
@@ -76,7 +76,7 @@ PER_PAGE = {
          '<p>我最近的论文研究了基于车辆的桥梁支座刚度监测、利用工作挠度形状的车队监测，以及桥梁动态称重得到的车重对损伤识别是否必要。</p>'),
         ('>See all publications</a>', '>查看全部论文</a>'),
         ('<h2>Contact</h2>', '<h2>联系方式</h2>'),
-        ('<p class="address">Anglia Ruskin University, Peterborough, United Kingdom</p>', '<p class="address">英国彼得伯勒，安格利亚鲁斯金大学</p>'),
+        ('<p class="address">Anglia Ruskin University, Peterborough, United Kingdom</p>', '<p class="address">英国剑桥郡彼得伯勒，安格利亚鲁斯金大学</p>'),
         ('>ARU staff profile</a>', '>ARU 个人主页</a>'),
     ],
     "publications.html": [
