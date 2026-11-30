@@ -58,7 +58,7 @@ PER_PAGE = {
         ('>Replay crossing</button>', '>重新播放</button>'),
         ('<h2>About</h2>', '<h2>简介</h2>'),
         ('<p>I am a Lecturer in Civil Engineering at Anglia Ruskin University and a member of its Centre for Engineering and Architectural Sustainability (CEAS).</p>',
-         '<p>我是英国安格利亚鲁斯金大学（Anglia Ruskin University）土木工程讲师，也是该校工程与建筑可持续发展中心（CEAS）的成员。</p>'),
+         '<p>我是英国安格利亚鲁斯金大学（Anglia Ruskin University）土木工程讲师/助理教授，也是该校工程与建筑可持续发展中心（CEAS）的成员。</p>'),
         ('<p>I completed my PhD in Civil Engineering at University College Dublin (2018–2022), then worked as a Research Fellow at Queen’s University Belfast (2022–2024) on drive-by bridge monitoring within the EPSRC project Roadmaps to Zero Net Emissions in Urban Public Transport. I joined Anglia Ruskin University in 2024.</p>',
          '<p>我在都柏林大学学院（University College Dublin）获得土木工程博士学位（2018–2022），之后在贝尔法斯特女王大学（Queen’s University Belfast）担任研究员（2022–2024），在英国工程与自然科学研究委员会（EPSRC）项目 Roadmaps to Zero Net Emissions in Urban Public Transport 中从事基于车辆的桥梁监测研究。2024 年加入安格利亚鲁斯金大学。</p>'),
         ('<h2>Research</h2>', '<h2>研究方向</h2>'),
