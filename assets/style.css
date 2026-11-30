@@ -128,3 +128,4 @@ a:hover{text-decoration-thickness:2px}
 .pub-side span{font:500 14px var(--sans);color:var(--steel);margin-left:4px}
 .page-head + main .section:first-child{padding-top:40px}
 @media (max-width:900px){.pub-side{position:static;flex-direction:row;flex-wrap:wrap;gap:4px 24px}.pub-side a{font-size:19px}}
+.brand img{display:block;border-radius:8px}
