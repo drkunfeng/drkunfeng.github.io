@@ -129,3 +129,15 @@ a:hover{text-decoration-thickness:2px}
 .page-head + main .section:first-child{padding-top:40px}
 @media (max-width:900px){.pub-side{position:static;flex-direction:row;flex-wrap:wrap;gap:4px 24px}.pub-side a{font-size:19px}}
 .brand img{display:block;border-radius:8px}
+/* Language switch and Chinese typography */
+.links a.lang{padding-left:22px;border-left:1px solid var(--rule);color:var(--ink);font-weight:600}
+.links a.lang:hover{color:var(--signal)}
+html:lang(zh-CN){
+  --serif:"Spectral","Songti SC","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  --sans:"Public Sans","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+}
+html:lang(zh-CN) body{line-height:1.8}
+html:lang(zh-CN) .hero h1{letter-spacing:0}
+html:lang(zh-CN) .lede{max-width:none}
+.lede{text-wrap:balance}
+@media (max-width:600px){.links a.lang{padding-left:16px}}
