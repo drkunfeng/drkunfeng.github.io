@@ -2,12 +2,15 @@
 """Rebuild the publication list in publications.html from a Scopus RIS export.
 
 Usage (from the repository root):
+    python3 tools/build_publications.py data/scopus.csv
     python3 tools/build_publications.py data/scopus.ris
 
-Export from Scopus: Author profile > Documents > select all > Export > RIS.
+Export from Scopus: Author profile > Documents > select all > Export > CSV or RIS.
 Everything between the PUBLICATIONS:START and PUBLICATIONS:END markers in
 index.html is replaced.
 """
+import csv
+import datetime
 import html
 import re
 import sys
@@ -22,6 +25,7 @@ ME = "Feng, K."
 VENUE_FIX = {
     "SDHM Structural Durability and Health Monitoring": "Structural Durability and Health Monitoring",
     "Applied Sciences (Switzerland)": "Applied Sciences",
+    "CMES - Computer Modeling in Engineering and Sciences": "Computer Modeling in Engineering & Sciences",
 }
 AUTHOR_FIX = {"Obrien, E.J.": "O’Brien, E. J.", "OBrien, E.J.": "O’Brien, E. J.",
               "Obrien, E.": "O’Brien, E.", "O'Higgins, C.": "O’Higgins, C."}
@@ -43,6 +47,25 @@ def parse_ris(text):
             cur = None
         elif cur is not None:
             cur[tag].append(val)
+    return recs
+
+
+def parse_csv(path):
+    """Read a Scopus CSV export into the same shape as parse_ris()."""
+    recs = []
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            r = defaultdict(list)
+            r["TY"] = ["JOUR" if row.get("Document Type") in ("Article", "Review") else "CONF"]
+            # "Fayyad T.M." -> "Fayyad, T.M."
+            r["AU"] = [re.sub(r"^(.*\S)\s+((?:[A-Z][a-z]?\.-?)+)$", r"\1, \2", a.strip())
+                       for a in row.get("Authors", "").split(";") if a.strip()]
+            for tag, col in [("TI", "Title"), ("PY", "Year"), ("T2", "Source title"), ("VL", "Volume"),
+                             ("IS", "Issue"), ("C7", "Art. No."), ("SP", "Page start"),
+                             ("EP", "Page end"), ("DO", "DOI")]:
+                if row.get(col, "").strip():
+                    r[tag] = [row[col].strip()]
+            recs.append(r)
     return recs
 
 
@@ -98,7 +121,10 @@ def block(recs, heading, gid):
 
 
 def main(ris_path):
-    recs = parse_ris(Path(ris_path).read_text(encoding="utf-8-sig"))
+    if str(ris_path).lower().endswith(".csv"):
+        recs = parse_csv(ris_path)
+    else:
+        recs = parse_ris(Path(ris_path).read_text(encoding="utf-8-sig"))
     journals = [r for r in recs if first(r, "TY") == "JOUR"]
     confs = [r for r in recs if first(r, "TY") != "JOUR"]
     export = ""
@@ -106,7 +132,10 @@ def main(ris_path):
         for n in r.get("N1", []):
             if n.startswith("Export Date:"):
                 export = n.split(":", 1)[1].strip()
-    month_year = " ".join(export.split()[1:]) if export else ""
+    if export:
+        month_year = " ".join(export.split()[1:])
+    else:  # CSV exports carry no date; use the file's date
+        month_year = datetime.date.fromtimestamp(Path(ris_path).stat().st_mtime).strftime("%B %Y")
     note = f"All {len(recs)} publications indexed in Scopus" + (f", updated {month_year}." if month_year else ".")
 
     section = (
@@ -129,4 +158,4 @@ def main(ris_path):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else ROOT / "data" / "scopus.ris")
+    main(sys.argv[1] if len(sys.argv) > 1 else ROOT / "data" / "scopus.csv")
