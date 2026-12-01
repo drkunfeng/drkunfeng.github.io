@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+OPTIONAL = "optional"  # entry for content that may be hidden for now; no error if absent
 PAGES = ["index.html", "publications.html", "projects.html", "teaching.html"]
 
 COMMON = [
@@ -115,6 +116,8 @@ PER_PAGE = {
         ('>Conference page</a>', '>会议页面</a>'),
         ('<dd>CEAS Internal Seed Funding (QR-funded)</dd>', '<dd>CEAS 内部种子基金（QR 经费）</dd>'),
         ('<dt>Scheme</dt>', '<dt>资助类别</dt>'),
+        ('<dd>Co-Investigator</dd>', '<dd>合作研究者（Co-Investigator）</dd>', OPTIONAL),
+        ('<dt>Principal Investigator</dt>', '<dt>项目负责人（PI）</dt>', OPTIONAL),
         ('<dt>Role</dt>', '<dt>角色</dt>'),
         ('<dt>Institution</dt>', '<dt>单位</dt>'),
         ('<dt>Funder</dt>', '<dt>资助方</dt>'),
@@ -187,8 +190,9 @@ def main():
         src.write_text(en, encoding="utf-8")
 
         zh = en
-        for old, new in COMMON + PER_PAGE[page]:
-            if old not in zh:
+        for entry in COMMON + PER_PAGE[page]:
+            old, new = entry[0], entry[1]
+            if old not in zh and len(entry) < 3:
                 missing.append(f"{page}: {old[:70]}")
             zh = zh.replace(old, new)
         # Project dates: "Feb 2026" -> "2026年2月"
