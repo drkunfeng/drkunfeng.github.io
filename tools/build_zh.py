@@ -113,6 +113,8 @@ PER_PAGE = {
         ('>UKRI Gateway to Research</a>', '>UKRI Gateway to Research 项目页面</a>'),
         ('>Research Ireland awards database</a>', '>Research Ireland 资助数据库</a>'),
         ('>Conference page</a>', '>会议页面</a>'),
+        ('<dd>CEAS Internal Seed Funding (QR-funded)</dd>', '<dd>CEAS 内部种子基金（QR 经费）</dd>'),
+        ('<dt>Scheme</dt>', '<dt>资助类别</dt>'),
         ('<dt>Role</dt>', '<dt>角色</dt>'),
         ('<dt>Institution</dt>', '<dt>单位</dt>'),
         ('<dt>Funder</dt>', '<dt>资助方</dt>'),
