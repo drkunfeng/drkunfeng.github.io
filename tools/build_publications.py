@@ -27,6 +27,10 @@ VENUE_FIX = {
     "Applied Sciences (Switzerland)": "Applied Sciences",
     "CMES - Computer Modeling in Engineering and Sciences": "Computer Modeling in Engineering & Sciences",
 }
+# DOIs that Scopus records lack, keyed by lower-case title.
+DOI_FIX = {
+    "the use of accelerometers in uavs for bridge health monitoring": "10.22725/ICASP13.389",
+}
 AUTHOR_FIX = {"Obrien, E.J.": "O’Brien, E. J.", "OBrien, E.J.": "O’Brien, E. J.",
               "Obrien, E.": "O’Brien, E.", "O'Higgins, C.": "O’Higgins, C."}
 
@@ -83,7 +87,7 @@ def first(r, tag, default=""):
 
 def entry(r):
     title = html.escape(first(r, "TI"))
-    doi = first(r, "DO")
+    doi = first(r, "DO") or DOI_FIX.get(first(r, "TI").lower(), "")
     authors = ", ".join(fmt_author(a) for a in r["AU"])
     venue = first(r, "T2")
     venue = html.escape(VENUE_FIX.get(venue, venue))
