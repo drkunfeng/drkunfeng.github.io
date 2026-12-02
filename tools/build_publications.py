@@ -25,6 +25,7 @@ ME = "Feng, K."
 VENUE_FIX = {
     "SDHM Structural Durability and Health Monitoring": "Structural Durability and Health Monitoring",
     "Applied Sciences (Switzerland)": "Applied Sciences",
+    "NDT and E International": "NDT & E International",
     "CMES - Computer Modeling in Engineering and Sciences": "Computer Modeling in Engineering & Sciences",
 }
 # DOIs that Scopus records lack, keyed by lower-case title.
