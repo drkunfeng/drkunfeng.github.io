@@ -31,6 +31,10 @@ VENUE_FIX = {
 DOI_FIX = {
     "the use of accelerometers in uavs for bridge health monitoring": "10.22725/ICASP13.389",
 }
+# Other permanent links (e.g. repository handles) for papers with no DOI.
+LINK_FIX = {
+    "modal analysis of a bridge using short-duration accelerations": "https://hdl.handle.net/10197/10955",
+}
 AUTHOR_FIX = {"Obrien, E.J.": "O’Brien, E. J.", "OBrien, E.J.": "O’Brien, E. J.",
               "Obrien, E.": "O’Brien, E.", "O'Higgins, C.": "O’Higgins, C."}
 
@@ -101,8 +105,9 @@ def entry(r):
     elif sp:
         bits.append(f"{sp}–{ep}" if ep else sp)
     detail = (", " + ", ".join(bits)) if bits else ""
-    head = (f'<a href="https://doi.org/{html.escape(doi)}" target="_blank" rel="noopener noreferrer">{title}</a>'
-            if doi else title)
+    url = f"https://doi.org/{doi}" if doi else LINK_FIX.get(first(r, "TI").lower(), "")
+    head = (f'<a href="{html.escape(url)}" target="_blank" rel="noopener noreferrer">{title}</a>'
+            if url else title)
     return (f'            <h3>{head}</h3>\n'
             f'            <p class="pub-meta">{authors}{"" if authors.endswith(".") or authors.endswith(".</strong>") else "."} <em>{venue}</em>{detail}.</p>\n')
 
