@@ -139,6 +139,7 @@ PER_PAGE = {
         ('<dd>Research Fellow</dd>', '<dd>研究员</dd>'),
         ('<dd>PhD researcher</dd>', '<dd>博士研究生</dd>'),
         ('Assoc Prof Sarinova Simanjuntak', 'Sarinova Simanjuntak 副教授'),
+        ('Assoc Prof Maryam Imani', 'Maryam Imani 副教授'),
         ('Assoc Prof Arturo González', 'Arturo González 副教授'),
         ('Dr Yifu Lan', 'Yifu Lan 博士'),
         ('Prof Yonghong Peng', 'Yonghong Peng 教授'),
