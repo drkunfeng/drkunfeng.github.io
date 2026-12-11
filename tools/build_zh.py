@@ -142,6 +142,8 @@ PER_PAGE = {
         ('Assoc Prof Maryam Imani', 'Maryam Imani 副教授'),
         ('Assoc Prof Arturo González', 'Arturo González 副教授'),
         ('Dr Yifu Lan', 'Yifu Lan 博士'),
+        ('Dr Xinrui Wang', 'Xinrui Wang 博士'),
+        ('Liverpool John Moores University', '利物浦约翰摩尔斯大学'),
         ('Prof Yonghong Peng', 'Yonghong Peng 教授'),
         ('Prof Jennifer Schooling', 'Jennifer Schooling 教授'),
         ('Prof Su Taylor', 'Su Taylor 教授'),
